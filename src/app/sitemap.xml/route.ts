@@ -5,14 +5,12 @@ export async function GET() {
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://www.wedodare.com/sitemap-root.xml</loc>
-    <lastmod>${new Date().toISOString()}</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://www.wedodare.com/blog/sitemap.xml</loc>
   </sitemap>
   <sitemap>
     <loc>https://www.wedodare.com/function/PromptArchive/sitemap.xml</loc>
-    <lastmod>${new Date().toISOString()}</lastmod>
   </sitemap>
 </sitemapindex>`;
 
