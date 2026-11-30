@@ -9,6 +9,17 @@ const nextConfig: NextConfig = {
       { hostname: "prod-files-secure.s3.us-west-2.amazonaws.com" },
     ],
   },
+  async headers() {
+    return [
+      {
+        source: "/nav-config.json",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

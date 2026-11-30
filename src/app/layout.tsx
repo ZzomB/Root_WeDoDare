@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "@mrjbk77/wedodare-header/style.css";
+import { WedodareHeader } from "@mrjbk77/wedodare-header";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { GlobalHeader } from "@/components/GlobalHeader";
+import navConfig from "../../public/nav-config.json";
 import Script from "next/script";
 
 const inter = Inter({
@@ -57,7 +59,7 @@ export default function RootLayout({
           defaultTheme="dark"
           enableSystem
         >
-          <GlobalHeader />
+          <WedodareHeader activePath="/" lang="ko" navConfig={navConfig} />
           <main className="flex-grow flex flex-col">
             {children}
           </main>
