@@ -70,6 +70,14 @@ const nextConfig: NextConfig = {
         source: "/function/MarkdownWithFormulaRenderer/:path*",
         destination: "https://markdownwithformularenderer.vercel.app/function/MarkdownWithFormulaRenderer/:path*",
       },
+      {
+        source: "/function/ShhTimer",
+        destination: "https://shhtimer.vercel.app/function/ShhTimer",
+      },
+      {
+        source: "/function/ShhTimer/:path*",
+        destination: "https://shhtimer.vercel.app/function/ShhTimer/:path*",
+      },
     ];
   },
 };

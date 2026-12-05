@@ -1,5 +1,19 @@
 {
   "version": 1,
+  "categories": {
+    "ai": {
+      "ko": "AI & 프롬프트",
+      "en": "AI & Prompts"
+    },
+    "utility": {
+      "ko": "유틸리티",
+      "en": "Utilities"
+    },
+    "study": {
+      "ko": "학습 & 시각화",
+      "en": "Study & Visuals"
+    }
+  },
   "navItems": [
     {
       "href": "/",
@@ -22,6 +36,16 @@
       "label": {
         "ko": "구글드라이브 썸네일 변환 (G2Thumbnail)",
         "en": "G2Thumbnail (GDrive Thumbnail)"
+      },
+      "category": "utility",
+      "showOnHome": true,
+      "homeOrder": 2,
+      "includeInSitemap": true,
+      "card": {
+        "title": "G2Thumbnail",
+        "description": "구글 드라이브 파일의 공유 링크를 마크다운이나 블로그, Notion에 즉시 임베드할 수 있는 직접 스트리밍 주소로 변환합니다.",
+        "cta": "링크 변환하기",
+        "icon": "link"
       }
     },
     {
@@ -29,6 +53,16 @@
       "label": {
         "ko": "이미지 랜덤 제시 (ImageRandomPresentation)",
         "en": "ImageRandomPresentation"
+      },
+      "category": "study",
+      "showOnHome": true,
+      "homeOrder": 3,
+      "includeInSitemap": true,
+      "card": {
+        "title": "ImageRandomPresentation",
+        "description": "질환 부위, 사물 등 학습용 이미지와 설명을 매칭하여 효과적으로 암기하고 퀴즈 테스트를 진행할 수 있는 시각 학습 도구입니다.",
+        "cta": "학습기 시작하기",
+        "icon": "image"
       }
     },
     {
@@ -36,6 +70,16 @@
       "label": {
         "ko": "프롬프트 저장소 (PromptArchive)",
         "en": "PromptArchive"
+      },
+      "category": "ai",
+      "showOnHome": true,
+      "homeOrder": 1,
+      "includeInSitemap": true,
+      "card": {
+        "title": "PromptArchive",
+        "description": "거대 언어 모델(LLM)에 정교한 역할을 부여하고 원하는 답변을 얻어내기 위한 프롬프트 모음집입니다.",
+        "cta": "프롬프트 탐색하기",
+        "icon": "sparkles"
       }
     },
     {
@@ -43,6 +87,31 @@
       "label": {
         "ko": "수식 마크다운 렌더러 (MarkdownWithFormulaRenderer)",
         "en": "Markdown with Formula Renderer"
+      },
+      "category": "utility",
+      "showOnHome": false,
+      "includeInSitemap": true,
+      "card": {
+        "title": "Markdown with Formula Renderer",
+        "description": "마크다운과 복잡한 LaTeX 수식을 깔끔하게 렌더링하고 URL로 공유할 수 있는 렌더러입니다.",
+        "cta": "렌더러 열기",
+        "icon": "file-text"
+      }
+    },
+    {
+      "href": "/function/ShhTimer",
+      "label": {
+        "ko": "이어폰 쪽잠 알람 (ShhTimer)",
+        "en": "Earphone Nap Alarm (ShhTimer)"
+      },
+      "category": "utility",
+      "showOnHome": false,
+      "includeInSitemap": true,
+      "card": {
+        "title": "ShhTimer",
+        "description": "Free earphone-only nap alarm & timer that rings only in your headphones, even with your screen locked.",
+        "cta": "Start Timer",
+        "icon": "wrench"
       }
     }
   ],

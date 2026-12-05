@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getSitemapFunctionEntries, SITE_ORIGIN } from "@/lib/nav-registry";
 
 export const revalidate = 3600;
 
@@ -9,33 +10,11 @@ interface SitemapEntry {
   priority?: string;
 }
 
-const STATIC_ENTRIES: SitemapEntry[] = [
-  {
-    loc: "https://www.wedodare.com",
-    changefreq: "daily",
-    priority: "1.0",
-  },
-  {
-    loc: "https://www.wedodare.com/function/G2Thumbnail",
-    changefreq: "weekly",
-    priority: "0.8",
-  },
-  {
-    loc: "https://www.wedodare.com/function/ImageRandomPresentation",
-    changefreq: "weekly",
-    priority: "0.8",
-  },
-  {
-    loc: "https://www.wedodare.com/function/PromptArchive",
-    changefreq: "weekly",
-    priority: "0.8",
-  },
-  {
-    loc: "https://www.wedodare.com/function/MarkdownWithFormulaRenderer",
-    changefreq: "weekly",
-    priority: "0.8",
-  },
-];
+const ROOT_ENTRY: SitemapEntry = {
+  loc: SITE_ORIGIN,
+  changefreq: "daily",
+  priority: "1.0",
+};
 
 const SUB_SITEMAPS = [
   "https://blog-wedodare.vercel.app/blog/sitemap.xml",
@@ -56,7 +35,7 @@ function parseUrlsetEntries(xml: string): SitemapEntry[] {
 
   for (const block of urlBlocks) {
     const loc = block.match(/<loc>\s*([\s\S]*?)\s*<\/loc>/)?.[1]?.trim();
-    if (!loc || !loc.startsWith("https://www.wedodare.com")) continue;
+    if (!loc || !loc.startsWith(SITE_ORIGIN)) continue;
 
     const lastmod = block.match(/<lastmod>\s*([\s\S]*?)\s*<\/lastmod>/)?.[1]?.trim();
     const changefreq = block.match(/<changefreq>\s*([\s\S]*?)\s*<\/changefreq>/)?.[1]?.trim();
@@ -89,11 +68,12 @@ async function fetchSubSitemap(url: string): Promise<SitemapEntry[]> {
 
 export async function GET() {
   const subResults = await Promise.all(SUB_SITEMAPS.map(fetchSubSitemap));
+  const functionEntries = getSitemapFunctionEntries();
 
   const seen = new Set<string>();
   const allEntries: SitemapEntry[] = [];
 
-  for (const entry of [...STATIC_ENTRIES, ...subResults.flat()]) {
+  for (const entry of [ROOT_ENTRY, ...functionEntries, ...subResults.flat()]) {
     if (seen.has(entry.loc)) continue;
     seen.add(entry.loc);
     allEntries.push(entry);

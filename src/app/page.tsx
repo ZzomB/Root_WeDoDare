@@ -2,12 +2,39 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  Sparkles,
-  Link as LinkIcon,
-  Image as ImageIcon,
+  Calculator,
   ChevronRight,
+  Code,
+  FileText,
+  Globe,
+  Image as ImageIcon,
+  Layers,
+  LayoutGrid,
+  Link as LinkIcon,
+  Sparkles,
+  Terminal,
+  Wand2,
+  Wrench,
+  type LucideIcon,
 } from "lucide-react";
 import { RecentBlogCards, type BlogPost } from "@/components/RecentBlogCards";
+import { getHomeFunctionItems } from "@/lib/nav-registry";
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  sparkles: Sparkles,
+  link: LinkIcon,
+  image: ImageIcon,
+  "file-text": FileText,
+  wrench: Wrench,
+  code: Code,
+  calculator: Calculator,
+  globe: Globe,
+  terminal: Terminal,
+  layers: Layers,
+  "book-open": BookOpen,
+  wand: Wand2,
+  "layout-grid": LayoutGrid,
+};
 
 async function getRecentPosts(): Promise<BlogPost[]> {
   try {
@@ -35,6 +62,7 @@ async function getRecentPosts(): Promise<BlogPost[]> {
 
 export default async function Home() {
   const recentPosts = await getRecentPosts();
+  const homeFunctions = getHomeFunctionItems();
 
   return (
     <div className="relative flex flex-col flex-1 items-center justify-center overflow-hidden py-20 px-4">
@@ -84,80 +112,36 @@ export default async function Home() {
             </div>
           </Link>
 
-          {/* PromptArchive Card */}
-          <Link
-            href="/function/PromptArchive"
-            className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border bg-card/40 backdrop-blur-md hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.15)] overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full group-hover:bg-primary/10 transition-all duration-300" />
-            <div className="space-y-4 text-left">
-              <div className="inline-flex p-3 rounded-xl bg-primary/10 text-primary">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
-                  PromptArchive
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                  거대 언어 모델(LLM)에 정교한 역할을 부여하고 원하는 답변을 얻어내기 위한 프롬프트 모음집입니다.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mt-6 group-hover:translate-x-1 transition-transform">
-              <span>프롬프트 탐색하기</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </Link>
-
-          {/* G2Thumbnail Card */}
-          <Link
-            href="/function/G2Thumbnail"
-            className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border bg-card/40 backdrop-blur-md hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.15)] overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full group-hover:bg-primary/10 transition-all duration-300" />
-            <div className="space-y-4 text-left">
-              <div className="inline-flex p-3 rounded-xl bg-primary/10 text-primary">
-                <LinkIcon className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
-                  G2Thumbnail
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                  구글 드라이브 파일의 공유 링크를 마크다운이나 블로그, Notion에 즉시 임베드할 수 있는 직접 스트리밍 주소로 변환합니다.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mt-6 group-hover:translate-x-1 transition-transform">
-              <span>링크 변환하기</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </Link>
-
-          {/* ImageRandomPresentation Card */}
-          <Link
-            href="/function/ImageRandomPresentation"
-            className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border bg-card/40 backdrop-blur-md hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.15)] overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full group-hover:bg-primary/10 transition-all duration-300" />
-            <div className="space-y-4 text-left">
-              <div className="inline-flex p-3 rounded-xl bg-primary/10 text-primary">
-                <ImageIcon className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
-                  ImageRandomPresentation
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                  질환 부위, 사물 등 학습용 이미지와 설명을 매칭하여 효과적으로 암기하고 퀴즈 테스트를 진행할 수 있는 시각 학습 도구입니다.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mt-6 group-hover:translate-x-1 transition-transform">
-              <span>학습기 시작하기</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </Link>
+          {/* Dynamic Web Function Cards (from public/nav-config.json) */}
+          {homeFunctions.map((item) => {
+            const Icon = ICON_MAP[item.card.icon] ?? Wrench;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border bg-card/40 backdrop-blur-md hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.15)] overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full group-hover:bg-primary/10 transition-all duration-300" />
+                <div className="space-y-4 text-left">
+                  <div className="inline-flex p-3 rounded-xl bg-primary/10 text-primary">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
+                      {item.card.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                      {item.card.description}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mt-6 group-hover:translate-x-1 transition-transform">
+                  <span>{item.card.cta}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
         {/* Recent Blog Posts Section */}
