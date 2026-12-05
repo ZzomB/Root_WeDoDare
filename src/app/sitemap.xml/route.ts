@@ -26,6 +26,11 @@ const STATIC_ENTRIES: SitemapEntry[] = [
     priority: "0.8",
   },
   {
+    loc: "https://www.wedodare.com/function/PromptArchive",
+    changefreq: "weekly",
+    priority: "0.8",
+  },
+  {
     loc: "https://www.wedodare.com/function/MarkdownWithFormulaRenderer",
     changefreq: "weekly",
     priority: "0.8",
@@ -34,7 +39,6 @@ const STATIC_ENTRIES: SitemapEntry[] = [
 
 const SUB_SITEMAPS = [
   "https://blog-wedodare.vercel.app/blog/sitemap.xml",
-  "https://promptarchive-wedodare.vercel.app/function/PromptArchive/sitemap.xml",
 ];
 
 function escapeXml(value: string): string {
