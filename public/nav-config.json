@@ -1,19 +1,23 @@
 {
   "version": 1,
-  "categories": {
-    "ai": {
-      "ko": "AI & 프롬프트",
-      "en": "AI & Prompts"
+  "sections": {
+    "function": {
+      "ko": "웹 기능 (Functions)",
+      "en": "Web Functions",
+      "basePath": "/function"
     },
-    "utility": {
-      "ko": "유틸리티",
-      "en": "Utilities"
+    "apps": {
+      "ko": "웹 앱 (Apps)",
+      "en": "Web Apps",
+      "basePath": "/apps"
     },
-    "study": {
-      "ko": "학습 & 시각화",
-      "en": "Study & Visuals"
+    "play": {
+      "ko": "플레이 (Play)",
+      "en": "Play",
+      "basePath": "/play"
     }
   },
+  "categories": {},
   "navItems": [
     {
       "href": "/",
@@ -37,7 +41,7 @@
         "ko": "구글드라이브 썸네일 변환 (G2Thumbnail)",
         "en": "G2Thumbnail (GDrive Thumbnail)"
       },
-      "category": "utility",
+      "section": "function",
       "showOnHome": true,
       "homeOrder": 2,
       "includeInSitemap": true,
@@ -49,29 +53,12 @@
       }
     },
     {
-      "href": "/function/ImageRandomPresentation",
-      "label": {
-        "ko": "이미지 랜덤 제시 (ImageRandomPresentation)",
-        "en": "ImageRandomPresentation"
-      },
-      "category": "study",
-      "showOnHome": true,
-      "homeOrder": 3,
-      "includeInSitemap": true,
-      "card": {
-        "title": "ImageRandomPresentation",
-        "description": "질환 부위, 사물 등 학습용 이미지와 설명을 매칭하여 효과적으로 암기하고 퀴즈 테스트를 진행할 수 있는 시각 학습 도구입니다.",
-        "cta": "학습기 시작하기",
-        "icon": "image"
-      }
-    },
-    {
       "href": "/function/PromptArchive",
       "label": {
         "ko": "프롬프트 저장소 (PromptArchive)",
         "en": "PromptArchive"
       },
-      "category": "ai",
+      "section": "function",
       "showOnHome": true,
       "homeOrder": 1,
       "includeInSitemap": true,
@@ -88,7 +75,7 @@
         "ko": "수식 마크다운 렌더러 (MarkdownWithFormulaRenderer)",
         "en": "Markdown with Formula Renderer"
       },
-      "category": "utility",
+      "section": "function",
       "showOnHome": false,
       "includeInSitemap": true,
       "card": {
@@ -99,12 +86,29 @@
       }
     },
     {
-      "href": "/function/ShhTimer",
+      "href": "/apps/ImageRandomPresentation",
+      "label": {
+        "ko": "이미지 랜덤 제시 (ImageRandomPresentation)",
+        "en": "ImageRandomPresentation"
+      },
+      "section": "apps",
+      "showOnHome": true,
+      "homeOrder": 3,
+      "includeInSitemap": true,
+      "card": {
+        "title": "ImageRandomPresentation",
+        "description": "질환 부위, 사물 등 학습용 이미지와 설명을 매칭하여 효과적으로 암기하고 퀴즈 테스트를 진행할 수 있는 시각 학습 도구입니다.",
+        "cta": "학습기 시작하기",
+        "icon": "image"
+      }
+    },
+    {
+      "href": "/apps/ShhTimer",
       "label": {
         "ko": "이어폰 쪽잠 알람 (ShhTimer)",
         "en": "Earphone Nap Alarm (ShhTimer)"
       },
-      "category": "utility",
+      "section": "apps",
       "showOnHome": false,
       "includeInSitemap": true,
       "card": {

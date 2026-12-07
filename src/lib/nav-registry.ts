@@ -5,6 +5,12 @@ export interface LocalizedText {
   en: string;
 }
 
+export type SectionKey = "function" | "apps" | "play" | (string & {});
+
+export interface SectionMeta extends LocalizedText {
+  basePath?: string;
+}
+
 export type FunctionIconKey =
   | "sparkles"
   | "link"
@@ -31,13 +37,15 @@ export interface RegistryFunctionItem {
   href: string;
   label: LocalizedText;
   external?: boolean;
-  /** Category slug matching keys in `categories` (for future directory/grouped layouts) */
+  /** Tier-1 directory section ("function" | "apps" | "play") */
+  section?: SectionKey;
+  /** Tier-2 optional finer category slug (reserved for future filtering when catalog grows) */
   category?: string;
-  /** Whether to render this function as a card on the root home page */
+  /** Whether to render this item as a card on the root home page */
   showOnHome?: boolean;
   /** Optional display order on the root home page (lower numbers appear first) */
   homeOrder?: number;
-  /** Whether to include this function's representative URL in /sitemap.xml (defaults to true) */
+  /** Whether to include this item's representative URL in /sitemap.xml (defaults to true) */
   includeInSitemap?: boolean;
   /** Metadata used when rendering cards/directory items on the root domain */
   card?: FunctionCardMeta;
@@ -45,6 +53,7 @@ export interface RegistryFunctionItem {
 
 export interface WedodareRegistryConfig {
   version: number;
+  sections?: Record<string, SectionMeta>;
   categories?: Record<string, LocalizedText>;
   navItems: Array<{ href: string; label: LocalizedText; external?: boolean }>;
   functionItems: RegistryFunctionItem[];
@@ -54,6 +63,12 @@ export interface WedodareRegistryConfig {
 const registry = navConfigJson as WedodareRegistryConfig;
 
 export const SITE_ORIGIN = "https://www.wedodare.com";
+
+function inferSectionFromHref(href: string): SectionKey {
+  if (href.startsWith("/apps/") || href === "/apps") return "apps";
+  if (href.startsWith("/play/") || href === "/play") return "play";
+  return "function";
+}
 
 export function getNavRegistry(): WedodareRegistryConfig {
   return registry;
@@ -85,6 +100,39 @@ export function getSitemapFunctionEntries(): Array<{
       loc: `${SITE_ORIGIN}${item.href}`,
       changefreq: "weekly",
       priority: "0.8",
+    }));
+}
+
+export function getFunctionsBySection(options?: {
+  onlyHome?: boolean;
+  includeEmpty?: boolean;
+}): Array<{
+  slug: SectionKey;
+  meta: SectionMeta;
+  items: RegistryFunctionItem[];
+}> {
+  const sections = registry.sections ?? {};
+  const source = options?.onlyHome
+    ? registry.functionItems.filter((item) => item.showOnHome === true)
+    : registry.functionItems;
+
+  const grouped = new Map<string, RegistryFunctionItem[]>();
+  for (const slug of Object.keys(sections)) {
+    grouped.set(slug, []);
+  }
+  for (const item of source) {
+    const slug = item.section || inferSectionFromHref(item.href);
+    const list = grouped.get(slug) ?? [];
+    list.push(item);
+    grouped.set(slug, list);
+  }
+
+  return Array.from(grouped.entries())
+    .filter(([, items]) => options?.includeEmpty || items.length > 0)
+    .map(([slug, items]) => ({
+      slug,
+      meta: sections[slug] ?? { ko: slug, en: slug, basePath: `/${slug}` },
+      items,
     }));
 }
 

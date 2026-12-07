@@ -3,6 +3,8 @@ User-agent: *
 Allow: /
 Disallow: /blog/api/
 Disallow: /blog/admin/
+Disallow: /apps/ImageRandomPresentation/api/
+# Legacy disallow (remove alongside 301 redirect sunset on 2027-06-10)
 Disallow: /function/ImageRandomPresentation/api/
 Disallow: /product/capture-billing/api/
 

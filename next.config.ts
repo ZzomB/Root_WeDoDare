@@ -20,8 +20,36 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      // Legacy /function/* -> /apps/* permanent redirects (301)
+      // Sunset review: 2027-03-10 (verify zero Search Console traffic before removal)
+      {
+        source: "/function/ShhTimer",
+        destination: "/apps/ShhTimer",
+        permanent: true,
+      },
+      {
+        source: "/function/ShhTimer/:path*",
+        destination: "/apps/ShhTimer/:path*",
+        permanent: true,
+      },
+      // Sunset review: 2027-06-10 (verify zero Search Console traffic before removal)
+      {
+        source: "/function/ImageRandomPresentation",
+        destination: "/apps/ImageRandomPresentation",
+        permanent: true,
+      },
+      {
+        source: "/function/ImageRandomPresentation/:path*",
+        destination: "/apps/ImageRandomPresentation/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
+      // 1. Blog (/blog)
       {
         source: "/blog",
         destination: "https://blog-wedodare.vercel.app/blog",
@@ -30,6 +58,7 @@ const nextConfig: NextConfig = {
         source: "/blog/:path*",
         destination: "https://blog-wedodare.vercel.app/blog/:path*",
       },
+      // 2. External Products & Integrations (/product/*)
       {
         source: "/product/capture-billing",
         destination: "https://billing-page-capture-to-question.vercel.app/product/capture-billing",
@@ -38,6 +67,7 @@ const nextConfig: NextConfig = {
         source: "/product/capture-billing/:path*",
         destination: "https://billing-page-capture-to-question.vercel.app/product/capture-billing/:path*",
       },
+      // 3. Web Functions — Services & Utilities (/function/*)
       {
         source: "/function/G2Thumbnail",
         destination: "https://g2thumbnail.vercel.app/function/G2Thumbnail",
@@ -45,14 +75,6 @@ const nextConfig: NextConfig = {
       {
         source: "/function/G2Thumbnail/:path*",
         destination: "https://g2thumbnail.vercel.app/function/G2Thumbnail/:path*",
-      },
-      {
-        source: "/function/ImageRandomPresentation",
-        destination: "https://imagerandompresentation.vercel.app/function/ImageRandomPresentation",
-      },
-      {
-        source: "/function/ImageRandomPresentation/:path*",
-        destination: "https://imagerandompresentation.vercel.app/function/ImageRandomPresentation/:path*",
       },
       {
         source: "/function/PromptArchive",
@@ -70,14 +92,24 @@ const nextConfig: NextConfig = {
         source: "/function/MarkdownWithFormulaRenderer/:path*",
         destination: "https://markdownwithformularenderer.vercel.app/function/MarkdownWithFormulaRenderer/:path*",
       },
+      // 4. Standalone Web Apps (/apps/*)
       {
-        source: "/function/ShhTimer",
-        destination: "https://shhtimer.vercel.app/function/ShhTimer",
+        source: "/apps/ImageRandomPresentation",
+        destination: "https://imagerandompresentation.vercel.app/apps/ImageRandomPresentation",
       },
       {
-        source: "/function/ShhTimer/:path*",
-        destination: "https://shhtimer.vercel.app/function/ShhTimer/:path*",
+        source: "/apps/ImageRandomPresentation/:path*",
+        destination: "https://imagerandompresentation.vercel.app/apps/ImageRandomPresentation/:path*",
       },
+      {
+        source: "/apps/ShhTimer",
+        destination: "https://shhtimer.vercel.app/apps/ShhTimer",
+      },
+      {
+        source: "/apps/ShhTimer/:path*",
+        destination: "https://shhtimer.vercel.app/apps/ShhTimer/:path*",
+      },
+      // 5. Interactive Play & Games (/play/*) — add entries here as games launch
     ];
   },
 };
