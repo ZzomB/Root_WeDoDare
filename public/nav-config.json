@@ -117,6 +117,22 @@
         "cta": "Start Timer",
         "icon": "wrench"
       }
+    },
+    {
+      "href": "/apps/SlowPin",
+      "label": {
+        "ko": "구간 반복 배속 플레이어 (SlowPin)",
+        "en": "SlowPin (A-B Loop & Speed Player)"
+      },
+      "section": "apps",
+      "showOnHome": false,
+      "includeInSitemap": true,
+      "card": {
+        "title": "SlowPin",
+        "description": "Free browser A-B loop and speed player for YouTube and local audio/video. Slow down without pitch shift, fine-tune to 0.1s, save pins, and share via URL.",
+        "cta": "Open Player",
+        "icon": "layers"
+      }
     }
   ],
   "platformItems": [

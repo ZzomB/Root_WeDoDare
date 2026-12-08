@@ -109,6 +109,14 @@ const nextConfig: NextConfig = {
         source: "/apps/ShhTimer/:path*",
         destination: "https://shhtimer.vercel.app/apps/ShhTimer/:path*",
       },
+      {
+        source: "/apps/SlowPin",
+        destination: "https://slowpin.vercel.app/apps/SlowPin",
+      },
+      {
+        source: "/apps/SlowPin/:path*",
+        destination: "https://slowpin.vercel.app/apps/SlowPin/:path*",
+      },
       // 5. Interactive Play & Games (/play/*) — add entries here as games launch
     ];
   },
