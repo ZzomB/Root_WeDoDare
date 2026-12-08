@@ -7,16 +7,22 @@
 			"path": "../.."
 		},
 		{
-			"path": "../../../02-1 web functions/04 gemini text renderer"
+			"path": "../../../02-1 web functions/function/04 gemini text renderer"
 		},
 		{
-			"path": "../../../02-1 web functions/01 google drive link to thumbnail"
+			"path": "../../../02-1 web functions/function/01 google drive link to thumbnail"
 		},
 		{
-			"path": "../../../02-1 web functions/02 image random presentation"
+			"path": "../../../02-1 web functions/apps/02 image random presentation"
 		},
 		{
-			"path": "../../../02-1 web functions/03 prompt archive"
+			"path": "../../../02-1 web functions/function/03 prompt archive"
+		},
+		{
+			"path": "../../../02-1 web functions/apps/05 ShhTimer"
+		},
+		{
+			"path": "../../../02-1 web functions/apps/06 SlowPin"
 		}
 	]
 }
