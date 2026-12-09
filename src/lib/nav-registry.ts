@@ -33,6 +33,17 @@ export interface FunctionCardMeta {
   icon: FunctionIconKey | string;
 }
 
+export interface RegistryIntegrationsConfig {
+  adsense?: {
+    clientId: string;
+    enabledByDefault?: boolean;
+  };
+  gtm?: {
+    containerId: string;
+    enabledByDefault?: boolean;
+  };
+}
+
 export interface RegistryFunctionItem {
   href: string;
   label: LocalizedText;
@@ -47,15 +58,26 @@ export interface RegistryFunctionItem {
   homeOrder?: number;
   /** Whether to include this item's representative URL in /sitemap.xml (defaults to true) */
   includeInSitemap?: boolean;
+  /** Per-app AdSense script toggle (inherits integrations.adsense.enabledByDefault) */
+  adsense?: boolean;
+  /** Per-app Google Tag Manager toggle (inherits integrations.gtm.enabledByDefault) */
+  gtm?: boolean;
   /** Metadata used when rendering cards/directory items on the root domain */
   card?: FunctionCardMeta;
 }
 
 export interface WedodareRegistryConfig {
   version: number;
+  integrations?: RegistryIntegrationsConfig;
   sections?: Record<string, SectionMeta>;
   categories?: Record<string, LocalizedText>;
-  navItems: Array<{ href: string; label: LocalizedText; external?: boolean }>;
+  navItems: Array<{
+    href: string;
+    label: LocalizedText;
+    external?: boolean;
+    adsense?: boolean;
+    gtm?: boolean;
+  }>;
   functionItems: RegistryFunctionItem[];
   platformItems: Array<{ href: string; label: LocalizedText; external?: boolean }>;
 }

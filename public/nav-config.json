@@ -1,5 +1,15 @@
 {
   "version": 1,
+  "integrations": {
+    "adsense": {
+      "clientId": "ca-pub-9849199172217987",
+      "enabledByDefault": true
+    },
+    "gtm": {
+      "containerId": "GTM-5LT2PH5R",
+      "enabledByDefault": true
+    }
+  },
   "sections": {
     "function": {
       "ko": "웹 기능 (Functions)",
@@ -24,14 +34,18 @@
       "label": {
         "ko": "홈",
         "en": "Home"
-      }
+      },
+      "adsense": true,
+      "gtm": true
     },
     {
       "href": "/blog",
       "label": {
         "ko": "블로그",
         "en": "Blog"
-      }
+      },
+      "adsense": true,
+      "gtm": true
     }
   ],
   "functionItems": [
@@ -45,6 +59,8 @@
       "showOnHome": true,
       "homeOrder": 2,
       "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
       "card": {
         "title": "G2Thumbnail",
         "description": "구글 드라이브 파일의 공유 링크를 마크다운이나 블로그, Notion에 즉시 임베드할 수 있는 직접 스트리밍 주소로 변환합니다.",
@@ -62,6 +78,8 @@
       "showOnHome": true,
       "homeOrder": 1,
       "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
       "card": {
         "title": "PromptArchive",
         "description": "거대 언어 모델(LLM)에 정교한 역할을 부여하고 원하는 답변을 얻어내기 위한 프롬프트 모음집입니다.",
@@ -78,6 +96,8 @@
       "section": "function",
       "showOnHome": false,
       "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
       "card": {
         "title": "Markdown with Formula Renderer",
         "description": "마크다운과 복잡한 LaTeX 수식을 깔끔하게 렌더링하고 URL로 공유할 수 있는 렌더러입니다.",
@@ -95,6 +115,8 @@
       "showOnHome": true,
       "homeOrder": 3,
       "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
       "card": {
         "title": "ImageRandomPresentation",
         "description": "질환 부위, 사물 등 학습용 이미지와 설명을 매칭하여 효과적으로 암기하고 퀴즈 테스트를 진행할 수 있는 시각 학습 도구입니다.",
@@ -111,6 +133,8 @@
       "section": "apps",
       "showOnHome": false,
       "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
       "card": {
         "title": "ShhTimer",
         "description": "Free earphone-only nap alarm & timer that rings only in your headphones, even with your screen locked.",
@@ -127,6 +151,8 @@
       "section": "apps",
       "showOnHome": false,
       "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
       "card": {
         "title": "SlowPin",
         "description": "Free browser A-B loop and speed player for YouTube and local audio/video. Slow down without pitch shift, fine-tune to 0.1s, save pins, and share via URL.",

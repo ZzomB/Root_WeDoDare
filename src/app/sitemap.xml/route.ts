@@ -10,11 +10,23 @@ interface SitemapEntry {
   priority?: string;
 }
 
-const ROOT_ENTRY: SitemapEntry = {
-  loc: SITE_ORIGIN,
-  changefreq: "daily",
-  priority: "1.0",
-};
+const ROOT_ENTRIES: SitemapEntry[] = [
+  {
+    loc: SITE_ORIGIN,
+    changefreq: "daily",
+    priority: "1.0",
+  },
+  {
+    loc: `${SITE_ORIGIN}/about`,
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    loc: `${SITE_ORIGIN}/privacy`,
+    changefreq: "monthly",
+    priority: "0.4",
+  },
+];
 
 const SUB_SITEMAPS = [
   "https://blog-wedodare.vercel.app/blog/sitemap.xml",
@@ -73,7 +85,7 @@ export async function GET() {
   const seen = new Set<string>();
   const allEntries: SitemapEntry[] = [];
 
-  for (const entry of [ROOT_ENTRY, ...functionEntries, ...subResults.flat()]) {
+  for (const entry of [...ROOT_ENTRIES, ...functionEntries, ...subResults.flat()]) {
     if (seen.has(entry.loc)) continue;
     seen.add(entry.loc);
     allEntries.push(entry);

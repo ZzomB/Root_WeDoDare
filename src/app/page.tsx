@@ -166,11 +166,6 @@ export default async function Home() {
             <RecentBlogCards posts={recentPosts} />
           </div>
         )}
-
-        {/* Extra minimal details footer */}
-        <div className="text-xs text-muted-foreground/60 font-mono tracking-wide pt-8">
-          © {new Date().getFullYear()} Wedodare. All rights reserved.
-        </div>
       </div>
     </div>
   );

@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "@mrjbk77/wedodare-header/style.css";
-import { WedodareHeader } from "@mrjbk77/wedodare-header";
+import {
+  WedodareHeader,
+  WedodareFooter,
+  WedodareScripts,
+} from "@mrjbk77/wedodare-header";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import navConfig from "../../public/nav-config.json";
-import Script from "next/script";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -44,16 +47,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
-      <head>
-        {/* Google AdSense Script */}
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9849199172217987"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
+        <WedodareScripts activePath="/" navConfig={navConfig} />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -63,6 +58,7 @@ export default function RootLayout({
           <main className="flex-grow flex flex-col">
             {children}
           </main>
+          <WedodareFooter lang="ko" />
         </ThemeProvider>
       </body>
     </html>

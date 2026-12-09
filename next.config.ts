@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
         destination: "/apps/ImageRandomPresentation/:path*",
         permanent: true,
       },
+      // Legacy /blog/about -> /about permanent redirect (301)
+      // Sunset review: 2027-06-10 (verify zero Search Console traffic before removal)
+      {
+        source: "/blog/about",
+        destination: "/about",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
