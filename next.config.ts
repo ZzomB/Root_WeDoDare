@@ -124,6 +124,14 @@ const nextConfig: NextConfig = {
         source: "/apps/SlowPin/:path*",
         destination: "https://slowpin.vercel.app/apps/SlowPin/:path*",
       },
+      {
+        source: "/apps/PitchInk",
+        destination: "https://pitchink.vercel.app/apps/PitchInk",
+      },
+      {
+        source: "/apps/PitchInk/:path*",
+        destination: "https://pitchink.vercel.app/apps/PitchInk/:path*",
+      },
       // 5. Interactive Play & Games (/play/*) — add entries here as games launch
     ];
   },

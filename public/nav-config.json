@@ -159,6 +159,24 @@
         "cta": "Open Player",
         "icon": "layers"
       }
+    },
+    {
+      "href": "/apps/PitchInk",
+      "label": {
+        "ko": "보컬 피치 모니터 (PitchInk)",
+        "en": "Vocal Pitch Monitor (PitchInk)"
+      },
+      "section": "apps",
+      "showOnHome": false,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "PitchInk",
+        "description": "목소리의 음정, 밴딩, 비브라토를 실시간 피아노 롤 그래프로 그리고 최근 5분 구간을 즉시 동기화 재생하는 광고 없는 보컬 피치 모니터입니다.",
+        "cta": "시작하기",
+        "icon": "sparkles"
+      }
     }
   ],
   "platformItems": [
