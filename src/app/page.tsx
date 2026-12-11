@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -88,7 +87,7 @@ export default async function Home() {
         {/* Card Links Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
           {/* Blog Card */}
-          <Link
+          <a
             href="/blog"
             className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border bg-card/40 backdrop-blur-md hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.15)] overflow-hidden"
           >
@@ -110,13 +109,13 @@ export default async function Home() {
               <span>블로그 탐색하기</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
-          </Link>
+          </a>
 
           {/* Dynamic Web Function Cards (from public/nav-config.json) */}
           {homeFunctions.map((item) => {
             const Icon = ICON_MAP[item.card.icon] ?? Wrench;
             return (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border bg-card/40 backdrop-blur-md hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.15)] overflow-hidden"
@@ -139,7 +138,7 @@ export default async function Home() {
                   <span>{item.card.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
-              </Link>
+              </a>
             );
           })}
         </div>
@@ -154,13 +153,13 @@ export default async function Home() {
                 </span>
                 <h2 className="text-2xl font-bold tracking-tight">최신 블로그 글</h2>
               </div>
-              <Link
+              <a
                 href="/blog"
                 className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
               >
                 <span>전체 글 보기</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+              </a>
             </div>
 
             <RecentBlogCards posts={recentPosts} />

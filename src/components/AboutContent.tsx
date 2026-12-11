@@ -43,7 +43,7 @@ export function AboutContentView({ lang }: { lang: "ko" | "en" }) {
           </section>
 
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Link
+            <a
               href="/blog"
               className="group rounded-2xl border border-border/70 bg-card/40 p-5 hover:border-primary/40 transition-colors space-y-2.5"
             >
@@ -59,7 +59,7 @@ export function AboutContentView({ lang }: { lang: "ko" | "en" }) {
                   ? "Notes and reflections across travel, health, music, software, and personal experiments."
                   : "여행, 의료, 음악, 개발 등 경계를 두지 않고 시도한 도전과 배움의 기록을 나눕니다."}
               </p>
-            </Link>
+            </a>
 
             <Link
               href="/"

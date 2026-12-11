@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { BookOpen, Calendar, Loader2 } from "lucide-react";
 
@@ -29,7 +28,7 @@ export function RecentBlogCards({ posts }: RecentBlogCardsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
       {posts.map((post) => (
-        <Link
+        <a
           key={post.id}
           href={`/blog/${post.slug}`}
           onClick={() => handleCardClick(post.slug)}
@@ -94,7 +93,7 @@ export function RecentBlogCards({ posts }: RecentBlogCardsProps) {
               </div>
             </div>
           )}
-        </Link>
+        </a>
       ))}
     </div>
   );
