@@ -53,7 +53,7 @@
       "href": "/function/G2Thumbnail",
       "label": {
         "ko": "구글드라이브 썸네일 변환 (G2Thumbnail)",
-        "en": "G2Thumbnail (GDrive Thumbnail)"
+        "en": "GDrive Thumbnail Converter (G2Thumbnail)"
       },
       "section": "function",
       "showOnHome": true,
@@ -72,7 +72,7 @@
       "href": "/function/PromptArchive",
       "label": {
         "ko": "프롬프트 저장소 (PromptArchive)",
-        "en": "PromptArchive"
+        "en": "AI Prompt Library (PromptArchive)"
       },
       "section": "function",
       "showOnHome": true,
@@ -91,7 +91,7 @@
       "href": "/function/MarkdownWithFormulaRenderer",
       "label": {
         "ko": "수식 마크다운 렌더러 (MarkdownWithFormulaRenderer)",
-        "en": "Markdown with Formula Renderer"
+        "en": "LaTeX Markdown Renderer (MarkdownWithFormulaRenderer)"
       },
       "section": "function",
       "showOnHome": false,
@@ -109,7 +109,7 @@
       "href": "/apps/ImageRandomPresentation",
       "label": {
         "ko": "이미지 랜덤 제시 (ImageRandomPresentation)",
-        "en": "ImageRandomPresentation"
+        "en": "Random Image Study (ImageRandomPresentation)"
       },
       "section": "apps",
       "showOnHome": true,
@@ -146,7 +146,7 @@
       "href": "/apps/SlowPin",
       "label": {
         "ko": "구간 반복 배속 플레이어 (SlowPin)",
-        "en": "SlowPin (A-B Loop & Speed Player)"
+        "en": "A-B Loop & Speed Player (SlowPin)"
       },
       "section": "apps",
       "showOnHome": false,
