@@ -106,6 +106,24 @@
       }
     },
     {
+      "href": "/function/PdfInkFill",
+      "label": {
+        "ko": "PDF 간편 작성기 (PdfInkFill)",
+        "en": "Quick PDF Form Filler (PdfInkFill)"
+      },
+      "section": "function",
+      "showOnHome": false,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "PdfInkFill",
+        "description": "동의서·신청서 PDF를 변환 없이 모바일에서 바로 체크·날짜·한글 입력·자필 서명·도장까지 작성하고 저장하는 100% 브라우저 로컬 PDF 작성기.",
+        "cta": "작성 시작하기",
+        "icon": "file-text"
+      }
+    },
+    {
       "href": "/apps/ImageRandomPresentation",
       "label": {
         "ko": "이미지 랜덤 제시 (ImageRandomPresentation)",

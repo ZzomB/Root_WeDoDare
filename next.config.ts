@@ -99,6 +99,14 @@ const nextConfig: NextConfig = {
         source: "/function/MarkdownWithFormulaRenderer/:path*",
         destination: "https://markdownwithformularenderer.vercel.app/function/MarkdownWithFormulaRenderer/:path*",
       },
+      {
+        source: "/function/PdfInkFill",
+        destination: "https://pdfinkfill.vercel.app/function/PdfInkFill",
+      },
+      {
+        source: "/function/PdfInkFill/:path*",
+        destination: "https://pdfinkfill.vercel.app/function/PdfInkFill/:path*",
+      },
       // 4. Standalone Web Apps (/apps/*)
       {
         source: "/apps/ImageRandomPresentation",
