@@ -102,7 +102,7 @@ export function HomeDirectory({ sections, recentPosts }: HomeDirectoryProps) {
         {/* 2-Column Minimal Directory (Borderless Editorial Hairline) */}
         <section
           aria-label={isEn ? "Web Directory" : "웹 디렉토리"}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start"
+          className="pt-10 md:pt-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start"
         >
           {sections.map((section) => (
             <div
