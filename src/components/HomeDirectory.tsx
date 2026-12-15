@@ -81,7 +81,7 @@ export function HomeDirectory({ sections, recentPosts }: HomeDirectoryProps) {
         <div className="absolute bottom-[12%] right-[6%] w-[320px] h-[320px] rounded-full bg-emerald-500/[0.04] dark:bg-emerald-500/[0.05] blur-[120px]" />
       </div>
 
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14 space-y-12">
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-12 md:pt-20 md:pb-16 space-y-12">
         {/* Slim Hero + Language Switcher */}
         <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-2">
