@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, BookOpen, Layers, User } from "lucide-react";
 import { PageLangSwitcher } from "@/components/PageLangSwitcher";
 import { CopyEmailRow } from "@/components/CopyEmailRow";
+import { useRootLang } from "@/components/RootLangProvider";
 
 const CONTACT_EMAIL = "mrjbk77@gmail.com";
 const GITHUB_URL = "https://github.com/ZzomB";
@@ -19,7 +19,7 @@ export function AboutContentView({ lang }: { lang: "ko" | "en" }) {
         <span className="text-xs font-mono uppercase tracking-widest text-primary">
           About
         </span>
-        <PageLangSwitcher basePath="/about" lang={lang} />
+        <PageLangSwitcher lang={lang} />
       </div>
 
       {/* Main Content + Right Sticky Info & Contact Sidebar */}
@@ -155,10 +155,7 @@ export function AboutContentView({ lang }: { lang: "ko" | "en" }) {
 }
 
 export default function AboutContentClient() {
-  const searchParams = useSearchParams();
-  const lang: "ko" | "en" = searchParams.get("lang")?.toLowerCase().startsWith("en")
-    ? "en"
-    : "ko";
+  const { lang } = useRootLang();
 
   return <AboutContentView lang={lang} />;
 }

@@ -11,20 +11,23 @@
     }
   },
   "sections": {
-    "function": {
-      "ko": "웹 기능 (Functions)",
-      "en": "Web Functions",
-      "basePath": "/function"
-    },
     "apps": {
-      "ko": "웹 앱 (Apps)",
-      "en": "Web Apps",
+      "ko": "앱",
+      "en": "Apps",
+      "subtitle": {
+        "en": "Everyday web apps",
+        "ko": "브라우저에 켜두고 바로 쓰는 독립형 웹 앱"
+      },
       "basePath": "/apps"
     },
-    "play": {
-      "ko": "플레이 (Play)",
-      "en": "Play",
-      "basePath": "/play"
+    "function": {
+      "ko": "기능",
+      "en": "Functions",
+      "subtitle": {
+        "en": "Instant utilities & converters",
+        "ko": "입력하고 바로 변환·조회하는 실용 유틸리티"
+      },
+      "basePath": "/function"
     }
   },
   "categories": {},
@@ -50,113 +53,22 @@
   ],
   "functionItems": [
     {
-      "href": "/function/G2Thumbnail",
-      "label": {
-        "ko": "구글드라이브 썸네일 변환 (G2Thumbnail)",
-        "en": "GDrive Thumbnail Converter (G2Thumbnail)"
-      },
-      "section": "function",
-      "showOnHome": true,
-      "homeOrder": 2,
-      "includeInSitemap": true,
-      "adsense": true,
-      "gtm": true,
-      "card": {
-        "title": "G2Thumbnail",
-        "description": "구글 드라이브 파일의 공유 링크를 마크다운이나 블로그, Notion에 즉시 임베드할 수 있는 직접 스트리밍 주소로 변환합니다.",
-        "cta": "링크 변환하기",
-        "icon": "link"
-      }
-    },
-    {
-      "href": "/function/PromptArchive",
-      "label": {
-        "ko": "프롬프트 저장소 (PromptArchive)",
-        "en": "AI Prompt Library (PromptArchive)"
-      },
-      "section": "function",
-      "showOnHome": true,
-      "homeOrder": 1,
-      "includeInSitemap": true,
-      "adsense": true,
-      "gtm": true,
-      "card": {
-        "title": "PromptArchive",
-        "description": "거대 언어 모델(LLM)에 정교한 역할을 부여하고 원하는 답변을 얻어내기 위한 프롬프트 모음집입니다.",
-        "cta": "프롬프트 탐색하기",
-        "icon": "sparkles"
-      }
-    },
-    {
-      "href": "/function/MarkdownWithFormulaRenderer",
-      "label": {
-        "ko": "수식 마크다운 렌더러 (MarkdownWithFormulaRenderer)",
-        "en": "LaTeX Markdown Renderer (MarkdownWithFormulaRenderer)"
-      },
-      "section": "function",
-      "showOnHome": false,
-      "includeInSitemap": true,
-      "adsense": true,
-      "gtm": true,
-      "card": {
-        "title": "Markdown with Formula Renderer",
-        "description": "마크다운과 복잡한 LaTeX 수식을 깔끔하게 렌더링하고 URL로 공유할 수 있는 렌더러입니다.",
-        "cta": "렌더러 열기",
-        "icon": "file-text"
-      }
-    },
-    {
-      "href": "/function/PdfInkFill",
-      "label": {
-        "ko": "PDF 간편 작성기 (PdfInkFill)",
-        "en": "Quick PDF Form Filler (PdfInkFill)"
-      },
-      "section": "function",
-      "showOnHome": false,
-      "includeInSitemap": true,
-      "adsense": true,
-      "gtm": true,
-      "card": {
-        "title": "PdfInkFill",
-        "description": "동의서·신청서 PDF를 변환 없이 모바일에서 바로 체크·날짜·한글 입력·자필 서명·도장까지 작성하고 저장하는 100% 브라우저 로컬 PDF 작성기.",
-        "cta": "작성 시작하기",
-        "icon": "file-text"
-      }
-    },
-    {
-      "href": "/apps/ImageRandomPresentation",
-      "label": {
-        "ko": "이미지 랜덤 제시 (ImageRandomPresentation)",
-        "en": "Random Image Study (ImageRandomPresentation)"
-      },
-      "section": "apps",
-      "showOnHome": true,
-      "homeOrder": 3,
-      "includeInSitemap": true,
-      "adsense": true,
-      "gtm": true,
-      "card": {
-        "title": "ImageRandomPresentation",
-        "description": "질환 부위, 사물 등 학습용 이미지와 설명을 매칭하여 효과적으로 암기하고 퀴즈 테스트를 진행할 수 있는 시각 학습 도구입니다.",
-        "cta": "학습기 시작하기",
-        "icon": "image"
-      }
-    },
-    {
       "href": "/apps/ShhTimer",
       "label": {
         "ko": "이어폰 쪽잠 알람 (ShhTimer)",
         "en": "Earphone Nap Alarm (ShhTimer)"
       },
       "section": "apps",
-      "showOnHome": false,
+      "homeOrder": 1,
       "includeInSitemap": true,
       "adsense": true,
       "gtm": true,
       "card": {
         "title": "ShhTimer",
-        "description": "Free earphone-only nap alarm & timer that rings only in your headphones, even with your screen locked.",
-        "cta": "Start Timer",
+        "summary": {
+          "en": "Earphone nap alarm",
+          "ko": "이어폰 쪽잠 알람"
+        },
         "icon": "wrench"
       }
     },
@@ -167,14 +79,16 @@
         "en": "A-B Loop & Speed Player (SlowPin)"
       },
       "section": "apps",
-      "showOnHome": false,
+      "homeOrder": 2,
       "includeInSitemap": true,
       "adsense": true,
       "gtm": true,
       "card": {
         "title": "SlowPin",
-        "description": "Free browser A-B loop and speed player for YouTube and local audio/video. Slow down without pitch shift, fine-tune to 0.1s, save pins, and share via URL.",
-        "cta": "Open Player",
+        "summary": {
+          "en": "A-B loop speed player",
+          "ko": "구간 반복 배속 플레이어"
+        },
         "icon": "layers"
       }
     },
@@ -185,15 +99,117 @@
         "en": "Vocal Pitch Monitor (PitchInk)"
       },
       "section": "apps",
-      "showOnHome": false,
+      "homeOrder": 3,
       "includeInSitemap": true,
       "adsense": true,
       "gtm": true,
       "card": {
         "title": "PitchInk",
-        "description": "목소리의 음정, 밴딩, 비브라토를 실시간 피아노 롤 그래프로 그리고 최근 5분 구간을 즉시 동기화 재생하는 광고 없는 보컬 피치 모니터입니다.",
-        "cta": "시작하기",
+        "summary": {
+          "en": "Vocal pitch monitor",
+          "ko": "보컬 피치 모니터"
+        },
         "icon": "sparkles"
+      }
+    },
+    {
+      "href": "/apps/ImageRandomPresentation",
+      "label": {
+        "ko": "이미지 랜덤 제시 (ImageRandomPresentation)",
+        "en": "Random Image Study (ImageRandomPresentation)"
+      },
+      "section": "apps",
+      "homeOrder": 4,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "ImageRandomPresentation",
+        "summary": {
+          "en": "Visual study flashcards",
+          "ko": "이미지 암기 학습기"
+        },
+        "icon": "image"
+      }
+    },
+    {
+      "href": "/function/PdfInkFill",
+      "label": {
+        "ko": "PDF 간편 작성기 (PdfInkFill)",
+        "en": "Quick PDF Form Filler (PdfInkFill)"
+      },
+      "section": "function",
+      "homeOrder": 1,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "PdfInkFill",
+        "summary": {
+          "en": "Browser PDF form filler",
+          "ko": "브라우저 PDF 작성기"
+        },
+        "icon": "file-text"
+      }
+    },
+    {
+      "href": "/function/G2Thumbnail",
+      "label": {
+        "ko": "구글드라이브 썸네일 변환 (G2Thumbnail)",
+        "en": "GDrive Thumbnail Converter (G2Thumbnail)"
+      },
+      "section": "function",
+      "homeOrder": 2,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "G2Thumbnail",
+        "summary": {
+          "en": "Drive image link converter",
+          "ko": "드라이브 이미지 링크 변환"
+        },
+        "icon": "link"
+      }
+    },
+    {
+      "href": "/function/PromptArchive",
+      "label": {
+        "ko": "프롬프트 저장소 (PromptArchive)",
+        "en": "AI Prompt Library (PromptArchive)"
+      },
+      "section": "function",
+      "homeOrder": 3,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "PromptArchive",
+        "summary": {
+          "en": "Curated AI prompts",
+          "ko": "AI 프롬프트 모음"
+        },
+        "icon": "sparkles"
+      }
+    },
+    {
+      "href": "/function/MarkdownWithFormulaRenderer",
+      "label": {
+        "ko": "수식 마크다운 렌더러 (MarkdownWithFormulaRenderer)",
+        "en": "LaTeX Markdown Renderer (MarkdownWithFormulaRenderer)"
+      },
+      "section": "function",
+      "homeOrder": 4,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "MarkdownWithFormulaRenderer",
+        "summary": {
+          "en": "Markdown & LaTeX viewer",
+          "ko": "수식 마크다운 렌더러"
+        },
+        "icon": "file-text"
       }
     }
   ],

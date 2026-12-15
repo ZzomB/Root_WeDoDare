@@ -40,17 +40,17 @@ export default function OgImage() {
           WeDoDare
         </div>
 
-        {/* 사용자 피드백 슬로건 문구 "도전하고 기록하다" */}
+        {/* 브랜드 슬로건 문구 */}
         <div
           style={{
             fontSize: "26px",
             fontWeight: "bold",
             color: "#4b5563", // 차분한 다크 그레이 색상
             marginTop: "24px",
-            letterSpacing: "0.08em",
+            letterSpacing: "0.04em",
           }}
         >
-          도전하고 기록하다
+          Dare to Try. Record the Journey.
         </div>
       </div>
     ),

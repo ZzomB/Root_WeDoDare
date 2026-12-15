@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "@mrjbk77/wedodare-header/style.css";
-import {
-  WedodareHeader,
-  WedodareFooter,
-  WedodareScripts,
-} from "@mrjbk77/wedodare-header";
+import { WedodareScripts } from "@mrjbk77/wedodare-header";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { RootLangProvider } from "@/components/RootLangProvider";
 import navConfig from "../../public/nav-config.json";
 
 const inter = Inter({
@@ -15,25 +12,33 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.wedodare.com"),
   title: "WeDoDare",
-  description: "도전하고 기록하다 - WeDoDare",
+  description:
+    "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "WeDoDare",
-    description: "도전하고 기록하다 - WeDoDare",
+    description:
+      "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
     url: "https://www.wedodare.com",
     siteName: "WeDoDare",
     type: "website",
-    locale: "ko_KR",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "WeDoDare",
-    description: "도전하고 기록하다 - WeDoDare",
+    description:
+      "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
   },
   other: {
     "google-adsense-account": "ca-pub-9849199172217987",
@@ -46,19 +51,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
         <WedodareScripts activePath="/" navConfig={navConfig} />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-        >
-          <WedodareHeader activePath="/" lang="ko" navConfig={navConfig} />
-          <main className="flex-grow flex flex-col">
-            {children}
-          </main>
-          <WedodareFooter lang="ko" />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <RootLangProvider navConfig={navConfig}>{children}</RootLangProvider>
         </ThemeProvider>
       </body>
     </html>

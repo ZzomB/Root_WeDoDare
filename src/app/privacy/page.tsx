@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <Suspense fallback={<PrivacyContentView lang="ko" />}>
+    <Suspense fallback={<PrivacyContentView lang="en" />}>
       <PrivacyContentClient />
     </Suspense>
   );

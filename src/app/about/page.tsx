@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <Suspense fallback={<AboutContentView lang="ko" />}>
+    <Suspense fallback={<AboutContentView lang="en" />}>
       <AboutContentClient />
     </Suspense>
   );

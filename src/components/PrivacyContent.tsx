@@ -1,7 +1,7 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { PageLangSwitcher } from "@/components/PageLangSwitcher";
+import { useRootLang } from "@/components/RootLangProvider";
 
 const EFFECTIVE_DATE_KO = "2026년 12월 9일";
 const EFFECTIVE_DATE_EN = "December 9, 2026";
@@ -17,7 +17,7 @@ export function PrivacyContentView({ lang }: { lang: "ko" | "en" }) {
         <span className="text-xs font-mono uppercase tracking-widest text-primary">
           Privacy Policy
         </span>
-        <PageLangSwitcher basePath="/privacy" lang={lang} />
+        <PageLangSwitcher lang={lang} />
       </div>
 
       {/* Title */}
@@ -43,9 +43,8 @@ export function PrivacyContentView({ lang }: { lang: "ko" | "en" }) {
               This Privacy Policy explains how <strong className="text-foreground font-medium">WeDoDare</strong>{" "}
               (<code className="text-xs">www.wedodare.com</code>), including the blog
               (<code className="text-xs">/blog</code>), web functions
-              (<code className="text-xs">/function/*</code>), web apps
-              (<code className="text-xs">/apps/*</code>), and interactive pages
-              (<code className="text-xs">/play/*</code>), handles information when you visit or use our services.
+              (<code className="text-xs">/function/*</code>), and web apps
+              (<code className="text-xs">/apps/*</code>), handles information when you visit or use our services.
             </p>
           </section>
 
@@ -210,7 +209,7 @@ export function PrivacyContentView({ lang }: { lang: "ko" | "en" }) {
               본 개인정보처리방침은 <strong className="text-foreground font-medium">WeDoDare</strong>{" "}
               (<code className="text-xs">www.wedodare.com</code>) 및 하위 경로에서 제공되는 블로그
               (<code className="text-xs">/blog</code>), 웹 기능(<code className="text-xs">/function/*</code>),
-              웹 앱(<code className="text-xs">/apps/*</code>), 플레이(<code className="text-xs">/play/*</code>)
+              웹 앱(<code className="text-xs">/apps/*</code>)
               서비스 전반에 적용됩니다.
             </p>
           </section>
@@ -372,10 +371,7 @@ export function PrivacyContentView({ lang }: { lang: "ko" | "en" }) {
 }
 
 export default function PrivacyContentClient() {
-  const searchParams = useSearchParams();
-  const lang: "ko" | "en" = searchParams.get("lang")?.toLowerCase().startsWith("en")
-    ? "en"
-    : "ko";
+  const { lang } = useRootLang();
 
   return <PrivacyContentView lang={lang} />;
 }

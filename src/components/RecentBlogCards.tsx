@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { BookOpen, Calendar, Loader2 } from "lucide-react";
+import { BookOpen, Loader2 } from "lucide-react";
+import type { RootLang } from "@/components/RootLangProvider";
 
 export interface BlogPost {
   id: string;
@@ -16,80 +17,87 @@ export interface BlogPost {
 
 interface RecentBlogCardsProps {
   posts: BlogPost[];
+  lang?: RootLang;
 }
 
-export function RecentBlogCards({ posts }: RecentBlogCardsProps) {
+export function RecentBlogCards({
+  posts,
+  lang = "en",
+}: RecentBlogCardsProps) {
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+  const isEn = lang === "en";
 
   const handleCardClick = (slug: string) => {
     setLoadingSlug(slug);
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {posts.map((post) => (
+    <div className="divide-y divide-border/70">
+      {posts.map((post, index) => (
         <a
           key={post.id}
           href={`/blog/${post.slug}`}
           onClick={() => handleCardClick(post.slug)}
-          className={`group relative flex flex-col justify-between rounded-xl border border-border bg-card/40 backdrop-blur-sm overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300 ${
+          className={`group relative flex flex-row items-center justify-between gap-5 sm:gap-7 py-5 first:pt-2 last:pb-2 transition-colors ${
             loadingSlug === post.slug ? "pointer-events-none" : ""
           }`}
         >
-          <div>
-            {post.coverImage ? (
-              <div className="relative aspect-video w-full overflow-hidden bg-muted/40">
-                <Image
-                  src={post.coverImage}
-                  alt={post.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  unoptimized
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-            ) : (
-              <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-primary/10 via-card to-emerald-500/10 flex items-center justify-center">
-                <BookOpen className="w-8 h-8 text-primary/40" />
+          {/* Left: Post text aligned cleanly on the left axis */}
+          <div className="min-w-0 flex-1 flex flex-col justify-center gap-1.5">
+            {(post.date || (post.tags && post.tags.length > 0)) && (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-mono text-muted-foreground/80">
+                {post.date && <span>{post.date}</span>}
+                {post.date && post.tags && post.tags.length > 0 && (
+                  <span className="text-muted-foreground/40" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                {post.tags && post.tags.length > 0 && (
+                  <span className="truncate">
+                    {post.tags.slice(0, 2).join(" · ")}
+                  </span>
+                )}
               </div>
             )}
-            <div className="p-4 space-y-2">
-              {post.tags && post.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {post.tags.slice(0, 2).map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <h3 className="font-semibold text-base leading-snug line-clamp-2 group-hover:text-primary transition-colors">
-                {post.title}
-              </h3>
-              {post.description && (
-                <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                  {post.description}
-                </p>
-              )}
-            </div>
+
+            <h3 className="font-semibold text-sm sm:text-base leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors">
+              {post.title}
+            </h3>
+
+            {post.description && (
+              <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1 sm:line-clamp-2 leading-relaxed">
+                {post.description}
+              </p>
+            )}
           </div>
 
-          {post.date && (
-            <div className="px-4 pb-4 pt-1 flex items-center gap-1.5 text-xs text-muted-foreground/70 font-mono">
-              <Calendar className="w-3.5 h-3.5" />
-              <span>{post.date}</span>
+          {/* Right: Compact square thumbnail on mobile, 16:10 on md+ */}
+          {post.coverImage ? (
+            <div className="relative w-20 h-20 md:w-44 md:h-auto md:aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-muted/40">
+              <Image
+                src={post.coverImage}
+                alt={post.title}
+                fill
+                sizes="(max-width: 768px) 80px, 176px"
+                loading={index === 0 ? "eager" : undefined}
+                unoptimized
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+          ) : (
+            <div className="relative w-20 h-20 md:w-44 md:h-auto md:aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-muted/40 flex items-center justify-center">
+              <BookOpen className="w-6 h-6 text-muted-foreground/50" />
             </div>
           )}
 
-          {/* 클릭 시 로딩 인디케이터 오버레이 */}
+          {/* Click loading indicator overlay */}
           {loadingSlug === post.slug && (
-            <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/85 backdrop-blur-sm transition-opacity duration-300">
-              <div className="flex flex-col items-center gap-2">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                <span className="text-xs font-medium text-foreground">로딩 중...</span>
+            <div className="absolute inset-0 z-50 flex items-center justify-center rounded-lg bg-background/85 backdrop-blur-sm transition-opacity duration-200">
+              <div className="flex items-center gap-2">
+                <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                <span className="text-xs font-medium text-foreground">
+                  {isEn ? "Loading..." : "로딩 중..."}
+                </span>
               </div>
             </div>
           )}
