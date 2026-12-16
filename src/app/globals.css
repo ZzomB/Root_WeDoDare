@@ -60,6 +60,7 @@
   --header-height: 3.5rem;
   --sticky-offset: 1.5rem;
   --sticky-top: calc(var(--header-height) + var(--sticky-offset));
+  --row-wash: rgba(44, 150, 106, 0.065);
 }
 
 .dark {
@@ -84,6 +85,7 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+  --row-wash: rgba(94, 212, 163, 0.085);
 }
 
 body {
@@ -91,4 +93,49 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.title-underline-slide {
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  padding-bottom: 2px;
+  transition: background-size 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .title-underline-slide,
+.post-row-wash:hover .title-underline-slide {
+  background-size: 100% 1.5px;
+}
+
+.post-row-wash {
+  position: relative;
+}
+
+.post-row-wash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--row-wash) 8%,
+    var(--row-wash) 92%,
+    transparent 100%
+  );
+  transition: opacity 220ms ease;
+}
+
+.post-row-wash > * {
+  position: relative;
+  z-index: 1;
+}
+
+.post-row-wash:hover::before {
+  opacity: 1;
 }

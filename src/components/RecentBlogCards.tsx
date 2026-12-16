@@ -38,7 +38,7 @@ export function RecentBlogCards({
           key={post.id}
           href={`/blog/${post.slug}`}
           onClick={() => handleCardClick(post.slug)}
-          className={`group relative flex flex-row items-center justify-between gap-5 sm:gap-7 py-5 first:pt-2 last:pb-2 transition-colors ${
+          className={`group post-row-wash -mx-3 flex flex-row items-center justify-between gap-5 px-3 py-5 first:pt-2 last:pb-2 sm:gap-7 ${
             loadingSlug === post.slug ? "pointer-events-none" : ""
           }`}
         >
@@ -60,8 +60,8 @@ export function RecentBlogCards({
               </div>
             )}
 
-            <h3 className="font-semibold text-sm sm:text-base leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors">
-              {post.title}
+            <h3 className="font-semibold text-sm sm:text-base leading-snug text-foreground line-clamp-2">
+              <span className="title-underline-slide">{post.title}</span>
             </h3>
 
             {post.description && (
@@ -81,7 +81,7 @@ export function RecentBlogCards({
                 sizes="(max-width: 768px) 80px, 176px"
                 loading={index === 0 ? "eager" : undefined}
                 unoptimized
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                className="object-cover"
               />
             </div>
           ) : (
