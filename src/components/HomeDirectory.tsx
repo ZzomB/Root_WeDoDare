@@ -27,7 +27,7 @@ function DirectoryRow({
         href={item.href}
         target={item.external ? "_blank" : undefined}
         rel={item.external ? "noopener noreferrer" : undefined}
-        className="group flex items-center gap-3 rounded-lg px-2.5 py-2 -mx-2.5 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group post-row-wash -mx-3 flex items-center gap-3 px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="w-5 h-5 shrink-0 flex items-center justify-center rounded-[4px] overflow-hidden">
           {!iconFailed ? (
@@ -52,8 +52,8 @@ function DirectoryRow({
         </span>
 
         <span className="min-w-0 flex-1 flex items-baseline gap-2.5 overflow-hidden">
-          <span className="text-sm font-semibold text-foreground whitespace-nowrap shrink-0 group-hover:text-primary transition-colors">
-            {item.title}
+          <span className="text-sm font-semibold text-foreground whitespace-nowrap shrink-0">
+            <span className="title-underline-slide">{item.title}</span>
           </span>
           <span className="text-xs text-muted-foreground/80 whitespace-nowrap truncate">
             {item.summary[lang]}
@@ -61,7 +61,7 @@ function DirectoryRow({
         </span>
 
         <ChevronRight
-          className="w-4 h-4 shrink-0 text-muted-foreground/40 group-hover:text-foreground group-hover:translate-x-0.5 transition-all"
+          className="w-4 h-4 shrink-0 text-muted-foreground/40 group-hover:text-foreground transition-colors"
           aria-hidden="true"
         />
       </a>
