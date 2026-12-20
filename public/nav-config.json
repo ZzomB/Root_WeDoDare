@@ -211,6 +211,26 @@
         },
         "icon": "file-text"
       }
+    },
+    {
+      "href": "/function/OnceMemo",
+      "label": {
+        "ko": "1회용 비밀 메모 (OnceMemo)",
+        "en": "One-Time Secret Memo (OnceMemo)"
+      },
+      "section": "function",
+      "homeOrder": 5,
+      "includeInSitemap": true,
+      "adsense": true,
+      "gtm": true,
+      "card": {
+        "title": "OnceMemo",
+        "summary": {
+          "en": "Self-destructing secret note",
+          "ko": "1회용 자동 폭파 비밀 메모"
+        },
+        "icon": "file-text"
+      }
     }
   ],
   "platformItems": [

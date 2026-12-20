@@ -107,6 +107,14 @@ const nextConfig: NextConfig = {
         source: "/function/PdfInkFill/:path*",
         destination: "https://pdfinkfill.vercel.app/function/PdfInkFill/:path*",
       },
+      {
+        source: "/function/OnceMemo",
+        destination: "https://oncememo.vercel.app/function/OnceMemo",
+      },
+      {
+        source: "/function/OnceMemo/:path*",
+        destination: "https://oncememo.vercel.app/function/OnceMemo/:path*",
+      },
       // 4. Standalone Web Apps (/apps/*)
       {
         source: "/apps/ImageRandomPresentation",
