@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Layers, User } from "lucide-react";
+import { ArrowUpRight, User } from "lucide-react";
 import { PageLangSwitcher } from "@/components/PageLangSwitcher";
 import { CopyEmailRow } from "@/components/CopyEmailRow";
 import { useRootLang } from "@/components/RootLangProvider";
 
-const CONTACT_EMAIL = "mrjbk77@gmail.com";
+const CONTACT_EMAIL = "contact@wedodare.com";
 const GITHUB_URL = "https://github.com/ZzomB";
 
 export function AboutContentView({ lang }: { lang: "ko" | "en" }) {
@@ -42,41 +42,42 @@ export function AboutContentView({ lang }: { lang: "ko" | "en" }) {
             </p>
           </section>
 
-          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <section
+            aria-label={isEn ? "Explore WeDoDare" : "WeDoDare 둘러보기"}
+            className="border-y border-border/60 divide-y divide-border/60"
+          >
             <a
               href="/blog"
-              className="group rounded-2xl border border-border/70 bg-card/40 p-5 hover:border-primary/40 transition-colors space-y-2.5"
+              className="group flex items-start justify-between gap-6 py-5 transition-colors"
             >
-              <div className="flex items-center justify-between text-primary">
-                <BookOpen className="w-5 h-5" />
-                <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              <div className="space-y-1 min-w-0">
+                <h2 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                  {isEn ? "WeDoDare Blog" : "WeDoDare 블로그"}
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {isEn
+                    ? "Notes and reflections across travel, health, music, software, and personal experiments."
+                    : "여행, 의료, 음악, 개발 등 경계를 두지 않고 시도한 도전과 배움의 기록을 나눕니다."}
+                </p>
               </div>
-              <h2 className="text-base font-semibold text-foreground">
-                {isEn ? "WeDoDare Blog" : "WeDoDare 블로그"}
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {isEn
-                  ? "Notes and reflections across travel, health, music, software, and personal experiments."
-                  : "여행, 의료, 음악, 개발 등 경계를 두지 않고 시도한 도전과 배움의 기록을 나눕니다."}
-              </p>
+              <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </a>
 
             <Link
               href="/"
-              className="group rounded-2xl border border-border/70 bg-card/40 p-5 hover:border-primary/40 transition-colors space-y-2.5"
+              className="group flex items-start justify-between gap-6 py-5 transition-colors"
             >
-              <div className="flex items-center justify-between text-primary">
-                <Layers className="w-5 h-5" />
-                <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              <div className="space-y-1 min-w-0">
+                <h2 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                  {isEn ? "Web Functions & Apps" : "웹 기능 & 웹 앱"}
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {isEn
+                    ? "Free browser-first utilities and interactive apps including G2Thumbnail, PromptArchive, ShhTimer, and SlowPin."
+                    : "G2Thumbnail, PromptArchive, ShhTimer, SlowPin 등 브라우저에서 즉시 사용할 수 있는 무료 웹 도구와 앱을 제공합니다."}
+                </p>
               </div>
-              <h2 className="text-base font-semibold text-foreground">
-                {isEn ? "Web Functions & Apps" : "웹 기능 & 웹 앱"}
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {isEn
-                  ? "Free browser-first utilities and interactive apps including G2Thumbnail, PromptArchive, ShhTimer, and SlowPin."
-                  : "G2Thumbnail, PromptArchive, ShhTimer, SlowPin 등 브라우저에서 즉시 사용할 수 있는 무료 웹 도구와 앱을 제공합니다."}
-              </p>
+              <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </Link>
           </section>
         </div>

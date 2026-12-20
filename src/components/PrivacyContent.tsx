@@ -5,7 +5,7 @@ import { useRootLang } from "@/components/RootLangProvider";
 
 const EFFECTIVE_DATE_KO = "2026년 12월 9일";
 const EFFECTIVE_DATE_EN = "December 9, 2026";
-const CONTACT_EMAIL = "mrjbk77@gmail.com";
+const CONTACT_EMAIL = "contact@wedodare.com";
 
 export function PrivacyContentView({ lang }: { lang: "ko" | "en" }) {
   const isEn = lang === "en";
