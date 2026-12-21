@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSitemapFunctionEntries, SITE_ORIGIN } from "@/lib/nav-registry";
 
-export const revalidate = 3600;
+export const revalidate = 600;
 
 interface SitemapEntry {
   loc: string;
@@ -62,7 +62,7 @@ function parseUrlsetEntries(xml: string): SitemapEntry[] {
 async function fetchSubSitemap(url: string): Promise<SitemapEntry[]> {
   try {
     const res = await fetch(url, {
-      next: { revalidate: 3600 },
+      cache: "no-store",
       headers: { "x-wedodare-via": "www" },
       signal: AbortSignal.timeout(8000),
     });
@@ -73,6 +73,9 @@ async function fetchSubSitemap(url: string): Promise<SitemapEntry[]> {
     const xml = await res.text();
     return parseUrlsetEntries(xml);
   } catch (err) {
+    if ((err as { digest?: string })?.digest === "DYNAMIC_SERVER_USAGE") {
+      throw err;
+    }
     console.error(`Error fetching sub-sitemap: ${url}`, err);
     return [];
   }
@@ -110,7 +113,7 @@ ${urlNodes}
   return new NextResponse(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, s-maxage=600, stale-while-revalidate=600",
     },
   });
 }
