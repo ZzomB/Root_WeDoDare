@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import AboutContentClient, { AboutContentView } from "@/components/AboutContent";
+import AboutContentClient from "@/components/AboutContent";
 
 export const metadata: Metadata = {
   title: "About - WeDoDare",
@@ -20,9 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return (
-    <Suspense fallback={<AboutContentView lang="en" />}>
-      <AboutContentClient />
-    </Suspense>
-  );
+  return <AboutContentClient />;
 }

@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import PrivacyContentClient, { PrivacyContentView } from "@/components/PrivacyContent";
+import PrivacyContentClient from "@/components/PrivacyContent";
 
 export const metadata: Metadata = {
   title: "Privacy Policy - WeDoDare",
@@ -20,9 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  return (
-    <Suspense fallback={<PrivacyContentView lang="en" />}>
-      <PrivacyContentClient />
-    </Suspense>
-  );
+  return <PrivacyContentClient />;
 }
