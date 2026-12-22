@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   },
   other: {
     "google-adsense-account": "ca-pub-9849199172217987",
+    "naver-site-verification": "695589829a4d4ca9c2388aca1481f2b7f5590c66",
   },
 };
 
