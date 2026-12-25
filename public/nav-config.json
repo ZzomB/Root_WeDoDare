@@ -61,6 +61,7 @@
       "section": "apps",
       "homeOrder": 1,
       "includeInSitemap": true,
+      "lastModified": "2026-12-20",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -81,6 +82,7 @@
       "section": "apps",
       "homeOrder": 2,
       "includeInSitemap": true,
+      "lastModified": "2026-12-20",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -101,6 +103,7 @@
       "section": "apps",
       "homeOrder": 3,
       "includeInSitemap": true,
+      "lastModified": "2026-12-20",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -121,6 +124,7 @@
       "section": "apps",
       "homeOrder": 4,
       "includeInSitemap": true,
+      "lastModified": "2026-12-22",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -141,6 +145,7 @@
       "section": "function",
       "homeOrder": 1,
       "includeInSitemap": true,
+      "lastModified": "2026-12-21",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -161,6 +166,7 @@
       "section": "function",
       "homeOrder": 2,
       "includeInSitemap": true,
+      "lastModified": "2026-12-20",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -181,6 +187,7 @@
       "section": "function",
       "homeOrder": 3,
       "includeInSitemap": true,
+      "lastModified": "2026-12-20",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -201,6 +208,7 @@
       "section": "function",
       "homeOrder": 4,
       "includeInSitemap": true,
+      "lastModified": "2026-12-20",
       "adsense": true,
       "gtm": true,
       "card": {
@@ -221,6 +229,7 @@
       "section": "function",
       "homeOrder": 5,
       "includeInSitemap": true,
+      "lastModified": "2026-12-21",
       "adsense": true,
       "gtm": true,
       "card": {

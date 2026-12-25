@@ -26,11 +26,50 @@ async function getRecentPosts(): Promise<BlogPost[]> {
   }
 }
 
+const HOME_STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.wedodare.com/#organization",
+      name: "WeDoDare",
+      url: "https://www.wedodare.com",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.wedodare.com/logo-light.png",
+      },
+      email: "contact@wedodare.com",
+      sameAs: ["https://github.com/ZzomB"],
+      founder: {
+        "@id": "https://www.wedodare.com/about#person",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.wedodare.com/#website",
+      name: "WeDoDare",
+      url: "https://www.wedodare.com",
+      description:
+        "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
+      inLanguage: ["en", "ko"],
+      publisher: {
+        "@id": "https://www.wedodare.com/#organization",
+      },
+    },
+  ],
+};
+
 export default async function Home() {
   const recentPosts = await getRecentPosts();
   const directorySections = getHomeDirectorySections();
 
   return (
-    <HomeDirectory sections={directorySections} recentPosts={recentPosts} />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_STRUCTURED_DATA) }}
+      />
+      <HomeDirectory sections={directorySections} recentPosts={recentPosts} />
+    </>
   );
 }

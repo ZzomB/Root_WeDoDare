@@ -63,6 +63,8 @@ export interface RegistryFunctionItem {
   homeOrder?: number;
   /** Whether to include this item's representative URL in /sitemap.xml (defaults to true) */
   includeInSitemap?: boolean;
+  /** Optional ISO date string (YYYY-MM-DD) used as <lastmod> in /sitemap.xml */
+  lastModified?: string;
   /** Per-app AdSense script toggle (inherits integrations.adsense.enabledByDefault) */
   adsense?: boolean;
   /** Per-app Google Tag Manager toggle (inherits integrations.gtm.enabledByDefault) */
@@ -179,6 +181,7 @@ export function getHomeDirectorySections(): DirectorySection[] {
 
 export function getSitemapFunctionEntries(): Array<{
   loc: string;
+  lastmod?: string;
   changefreq: string;
   priority: string;
 }> {
@@ -186,6 +189,7 @@ export function getSitemapFunctionEntries(): Array<{
     .filter((item) => item.includeInSitemap !== false && item.href.startsWith("/"))
     .map((item) => ({
       loc: `${SITE_ORIGIN}${item.href}`,
+      ...(item.lastModified ? { lastmod: item.lastModified } : {}),
       changefreq: "weekly",
       priority: "0.8",
     }));

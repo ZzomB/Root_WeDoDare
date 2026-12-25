@@ -13,16 +13,19 @@ interface SitemapEntry {
 const ROOT_ENTRIES: SitemapEntry[] = [
   {
     loc: SITE_ORIGIN,
+    lastmod: "2026-12-25",
     changefreq: "daily",
     priority: "1.0",
   },
   {
     loc: `${SITE_ORIGIN}/about`,
+    lastmod: "2026-12-25",
     changefreq: "monthly",
     priority: "0.6",
   },
   {
     loc: `${SITE_ORIGIN}/privacy`,
+    lastmod: "2026-12-25",
     changefreq: "monthly",
     priority: "0.4",
   },

@@ -19,14 +19,14 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.wedodare.com"),
-  title: "WeDoDare",
+  title: "WeDoDare — Simple Web Apps, Browser Utilities & Blog",
   description:
     "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "WeDoDare",
+    title: "WeDoDare — Simple Web Apps, Browser Utilities & Blog",
     description:
       "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
     url: "https://www.wedodare.com",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WeDoDare",
+    title: "WeDoDare — Simple Web Apps, Browser Utilities & Blog",
     description:
       "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
   },
