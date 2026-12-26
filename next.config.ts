@@ -83,6 +83,14 @@ const nextConfig: NextConfig = {
         source: "/product/capture-billing/:path*",
         destination: "https://billing-page-capture-to-question.vercel.app/product/capture-billing/:path*",
       },
+      {
+        source: "/product/howfarfrom-billing",
+        destination: "https://how-far-from-two.vercel.app/product/howfarfrom-billing",
+      },
+      {
+        source: "/product/howfarfrom-billing/:path*",
+        destination: "https://how-far-from-two.vercel.app/product/howfarfrom-billing/:path*",
+      },
       // 3. Web Functions — Services & Utilities (/function/*)
       {
         source: "/function/G2Thumbnail",
