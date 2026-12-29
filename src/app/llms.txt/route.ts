@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getHomeDirectorySections, SITE_ORIGIN } from "@/lib/nav-registry";
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 
 interface BlogApiPost {
   slug: string;
@@ -14,9 +14,8 @@ async function getRecentBlogPosts(): Promise<BlogApiPost[]> {
   try {
     const apiUrl =
       process.env.BLOG_API_URL ||
-      "https://blog-wedodare.vercel.app/blog/api/posts?pageSize=10&sort=latest";
+      "https://www.wedodare.com/blog/api/posts";
     const res = await fetch(apiUrl, {
-      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(5000),
     });
 

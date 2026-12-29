@@ -33,12 +33,21 @@ export const metadata: Metadata = {
     siteName: "WeDoDare",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "WeDoDare — Dare to Try. Record the Journey.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "WeDoDare — Simple Web Apps, Browser Utilities & Blog",
     description:
       "Dare to Try. Record the Journey. Simple web apps, instant browser utilities, and stories.",
+    images: ["/opengraph-image.png"],
   },
   other: {
     "google-adsense-account": "ca-pub-9849199172217987",

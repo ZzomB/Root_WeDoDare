@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSitemapFunctionEntries, SITE_ORIGIN } from "@/lib/nav-registry";
 
-export const revalidate = 600;
+export const dynamic = "force-static";
 
 interface SitemapEntry {
   loc: string;
@@ -32,7 +32,7 @@ const ROOT_ENTRIES: SitemapEntry[] = [
 ];
 
 const SUB_SITEMAPS = [
-  "https://blog-wedodare.vercel.app/blog/sitemap.xml",
+  "https://www.wedodare.com/blog/sitemap.xml",
 ];
 
 function escapeXml(value: string): string {
@@ -65,8 +65,6 @@ function parseUrlsetEntries(xml: string): SitemapEntry[] {
 async function fetchSubSitemap(url: string): Promise<SitemapEntry[]> {
   try {
     const res = await fetch(url, {
-      cache: "no-store",
-      headers: { "x-wedodare-via": "www" },
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
