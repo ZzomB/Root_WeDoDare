@@ -1,4 +1,4 @@
-import { defineConfig, triggers } from "cf/config";
+import { defineConfig } from "cf/config";
 
 export default defineConfig({
   worker: {
@@ -6,9 +6,7 @@ export default defineConfig({
     compatibilityDate: "2026-12-29",
     workersDev: false,
     previewUrls: false,
-    triggers: [
-      triggers.fetch({ pattern: "www.wedodare.com/*", zone: "wedodare.com" }),
-    ],
+    domains: ["www.wedodare.com"],
     assets: {
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",
